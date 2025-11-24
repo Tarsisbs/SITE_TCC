@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css_financeiro/editar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Editar Movimentação</title>
+</head>
+
+<body>
+    <a href="/financeiro" class="btn-voltar">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="container">
+
+        <div class="left-panel">
+            <div class="content">
+                <h1>Editar uma movimentação no caixa</h1>
+                <p>A edição que você, Administrador, aplicar aqui, irá aparecer para todos na página do Financeiro</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form_criar">
+
+                <div class="form">
+                    <h1>Editar Movimentação</h1>
+
+                     <form action="/financeiro/editar/{{movimento.id}}" method="POST">
+                        <label>Data:</label>
+                        <input type="date" name="data_movimento" value="{{movimento.data_movimento}}" required>
+
+                        <label>Tipo:</label>
+                        <select name="tipo">
+                           <option value="ENTRADA" {{#ifEquals movimento.tipo "ENTRADA"}}selected{{/ifEquals}}>Entrada</option>
+                           <option value="SAÍDA" {{#ifEquals movimento.tipo "SAÍDA"}}selected{{/ifEquals}}>Saída</option>
+                        </select>
+
+                        <label>Valor:</label>
+                        <input type="number" step="0.01" name="valor" value="{{movimento.valor}}" required>
+
+                        <label>Descrição:</label>
+                        <textarea name="descricao">{{movimento.descricao}}</textarea>
+
+                        <button class="btn" type="submit">Atualizar</button>
+                     </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

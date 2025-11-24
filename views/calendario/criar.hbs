@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css_calendario/criar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Criar Evento</title>
+</head>
+
+<body>
+    <a href="/calendario" class="btn-voltar">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="container">
+
+        <div class="left-panel">
+            <div class="content">
+                <h1>Criar um evento</h1>
+                <p>O evento que você, Administrador, aplicar aqui, irá aparecer para todos na página do Calendário</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form_criar">
+
+                <div class="form">
+                    <h1>Criar Evento</h1>
+
+                    <form action="/calendario/criar" method="POST">
+                        <label>Data:</label>
+                        <input type="date" name="data" required><br><br>
+
+                        <label>Horário:</label>
+                        <input type="time" name="horario" required><br><br>
+
+                        <label>Tipo:</label>
+                        <select name="tipo" required>
+                            <option value="Festa">Festa</option>
+                            <option value="Evento">Evento</option>
+                            <option value="Reunião">Reunião</option>
+                            <option value="Palestra">Palestra</option>
+                            <option value="Prova">Prova</option>
+                        </select><br><br>
+
+                        <label>Nome:</label>
+                        <input type="text" name="nome" required><br><br>
+
+                        <button type="submit" class="btn">Criar</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

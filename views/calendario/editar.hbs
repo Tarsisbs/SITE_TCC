@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css_calendario/editar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Editar Evento</title>
+</head>
+
+<body>
+    <a href="/calendario" class="btn-voltar">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="container">
+
+        <div class="left-panel">
+            <div class="content">
+                <h1>Editar um evento</h1>
+                <p>A edição que você, Administrador, aplicar aqui, irá aparecer para todos na página do Calendário</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form_criar">
+
+                <div class="form">
+                    <h1>Editar Evento</h1>
+
+                    <form action="/calendario/editar/{{evento.id}}" method="POST">
+                        <label>Data:</label>
+                        <input type="date" name="data" value="{{evento.data}}" required><br><br>
+
+                        <label>Horário:</label>
+                        <input type="time" name="horario" value="{{evento.horario}}" required><br><br>
+
+                        <label>Tipo:</label>
+                        <select name="tipo" required>
+                            <option value="Festa"   {{#if (eq evento.tipo "Festa")}}selected{{/if}}>Festa</option>
+                            <option value="Evento"  {{#if (eq evento.tipo "Evento")}}selected{{/if}}>Evento</option>
+                            <option value="Reunião" {{#if (eq evento.tipo "Reunião")}}selected{{/if}}>Reunião</option>
+                            <option value="Palestra"{{#if (eq evento.tipo "Palestra")}}selected{{/if}}>Palestra</option>
+                            <option value="Prova"   {{#if (eq evento.tipo "Prova")}}selected{{/if}}>Prova</option>
+                        </select><br><br>
+
+                        <label>Nome:</label>
+                        <input type="text" name="nome" value="{{evento.nome}}" required><br><br>
+
+                        <button type="submit" class="btn">Salvar Alterações</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

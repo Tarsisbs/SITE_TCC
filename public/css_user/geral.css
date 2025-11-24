@@ -1,0 +1,48 @@
+body{
+    margin-left: 120px;
+    background-image: url(/backgroundNoticiasVermelho.png);
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.descricao{
+    width: 700px;
+}
+
+.descricao h1{
+    margin-bottom: 20px;
+}
+
+.descricao p{
+    font-size: 20px;
+}
+
+.noticia{
+    width: 80vh;
+    padding: 20px;
+    margin-bottom: 30px;
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 10px;
+}
+
+.titulo{
+    margin-bottom: 5px;
+}
+
+.conteudo{
+    margin-bottom: 5px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.autor{
+    margin-bottom: 10px;
+}
+
+.publi{
+    font-size: 15px;
+}

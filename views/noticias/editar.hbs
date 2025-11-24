@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css_noticias/css_editarN/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Editar Notícia</title>
+</head>
+
+<body>
+    <a href="/noticias" class="btn-voltar">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="container">
+
+        <div class="left-panel">
+            <div class="content">
+                <h1>Editar notícia</h1>
+                <p>A notícia que você, Administrador, editar aqui, irá aparecer na página inicial</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form_criar">
+
+                <div class="form">
+                    <h1>Editar Notícia</h1>
+    
+                    <form action="/noticias/editar/{{noticia.id}}" method="POST">
+                        <input type="text" name="titulo" value="{{noticia.titulo}}" required>
+                        <textarea name="conteudo" required>{{noticia.conteudo}}</textarea>
+                        <input type="text" name="autor" value="{{noticia.autor}}" required>
+                        <button class="btn" type="submit">Salvar Alterações</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
